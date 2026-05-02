@@ -1,0 +1,129 @@
+---
+title: "Lab 4 Data Visualization"
+author: "Clifton Joiner"
+date: "2026-05-02"
+output:
+  pdf_document: default
+  html_document: default
+---
+
+```{r setup, include=FALSE}
+library(ggplot2)
+knitr::opts_chunk$set(warning = FALSE, message = FALSE)
+```
+
+Name: Clifton Joiner  
+
+Date: 02 May 2026  
+
+# Lab 4 report, I used this code:
+
+```{r eval=FALSE}
+ggplot(mpg, aes(x = class, y = hwy, fill = class)) +
+  geom_boxplot() +
+  theme_minimal() +
+  labs(title = "Highway MPG by Vehicle Class") +
+  theme(legend.position = "none")
+```
+
+1. I began by loading the ggplot2 package and using the mpg dataset.
+
+2. Inside the aesthetics function aes(), I mapped x = class, y = hwy, and fill = class.
+
+3. I added geom_boxplot() to create the actual boxplots on the graph.
+
+4. I added theme_minimal() to give my plot a simple and clean appearance.
+
+5. I added a title using labs(title = "Highway MPG by Vehicle Class").
+
+6. Lastly, I hid the legend with theme(legend.position = "none") because the x-axis already shows the vehicle class names.
+
+# The options I used inside the {r} included:
+
+- fig.width = 8, this makes my plot 8 inches wide.
+- fig.height = 4, this makes my plot 4 inches tall.
+- fig.cap = "My Car Plot", this adds a caption below the plot.
+
+# Knitr practice in BT572
+
+Clifton Joiner  
+
+2026-05-02  
+
+# 1. Summary of data
+
+```{r}
+summary(mpg)
+```
+
+# 2. Knitr practice chunks
+
+```{r}
+print("Hi dear")
+```
+
+```{r}
+print("hello")
+```
+
+```{r warning=TRUE}
+log(-1)
+```
+
+fig.width & fig.height: plot dimensions in inches.
+
+```{r fig.width=8, fig.height=4}
+plot(cars)
+```
+
+```{r fig.width=8, fig.height=4, fig.cap="Scatter plot of cars data"}
+plot(cars)
+```
+
+# 3. First plot, Boxplot
+
+```{r fig.width=8, fig.height=4, fig.cap="Highway MPG by Car Class"}
+ggplot(mpg, aes(x = class, y = hwy)) +
+  geom_boxplot(fill = "lightblue") +
+  theme_minimal() +
+  labs(
+    title = "Highway MPG by Car Class",
+    x = "Car Class",
+    y = "Highway MPG"
+  )
+```
+
+X = "Car Class"  
+
+Y = "Highway MPG"  
+
+# 4. Second plot, Scatterplot
+
+```{r fig.width=8, fig.height=4, fig.cap="Engine Size vs Highway MPG"}
+ggplot(mpg, aes(x = displ, y = hwy)) +
+  geom_point(color = "darkgreen") +
+  theme_minimal() +
+  labs(
+    title = "Engine Size vs Highway MPG",
+    x = "Engine Size",
+    y = "Highway MPG"
+  )
+```
+
+X = "Engine Size"  
+
+Y = "Highway MPG"  
+
+# 5. Updated Car Plot
+
+```{r fig.width=8, fig.height=4, fig.cap="My Car Plot"}
+ggplot(mpg, aes(x = class, y = hwy, fill = class)) +
+  geom_boxplot() +
+  theme_minimal() +
+  labs(
+    title = "Highway MPG by Vehicle Class",
+    x = "Vehicle Class",
+    y = "Highway MPG"
+  ) +
+  theme(legend.position = "none")
+```
